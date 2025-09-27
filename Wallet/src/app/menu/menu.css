@@ -1,0 +1,247 @@
+
+body, html {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.d-flex {
+  display: flex;
+  height: 100vh;
+  background-color: #f8f9fa;
+  overflow: hidden;
+}
+
+.sidebar {
+  background-color: #ff04ab;
+  color: white;
+  padding: 20px 15px;
+  min-width: 220px;
+  height: 100vh;
+  box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.sidebar h4 {
+  margin-bottom: 30px;
+  font-weight: 700;
+  font-size: 1.5rem;
+}
+
+.menu-link {
+  width: 100%;
+  padding: 12px 15px;
+  margin-bottom: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  color: white;
+  background: transparent;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: background-color 0.3s ease;
+}
+
+.menu-link:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+hr.border-light {
+  border-color: rgba(255, 255, 255, 0.3);
+  width: 100%;
+  margin: 20px 0;
+}
+
+.content-wrapper {
+  flex-grow: 1;
+  padding: 30px;
+  overflow-y: auto;
+}
+
+.hero-wallet {
+  position: relative;
+  width: 100%;
+  height: 350px;
+  background-image: url('https://blog.nu.com.co/wp-content/uploads/2021/12/Header-DW2.png');
+  background-size: cover;
+  background-position: center;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+  margin-bottom: 40px;
+}
+
+.hero-overlay {
+  background-color: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  height: 100%;
+  width: 100%;
+  padding: 60px 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.hero-title {
+  font-size: 2.8rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.hero-subtitle {
+  font-size: 1.2rem;
+  max-width: 600px;
+}
+
+/* Quiénes Somos */
+.about-section {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  background-color: #f9f9fb;
+  padding: 50px 40px;
+  border-radius: 14px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.07);
+  margin-top: 40px;
+}
+
+.about-icon {
+  font-size: 60px;
+  color: #fe6ae3;
+}
+
+.about-content h2 {
+  font-size: 1.8rem;
+  color: #222;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.about-content p {
+  font-size: 16px;
+  color: #444;
+  line-height: 1.6;
+}
+
+/* Testimonios */
+.testimonials-section {
+  background-color: #f5f7fa;
+  padding: 60px 40px;
+  border-radius: 14px;
+  margin-top: 50px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+}
+
+.testimonials-section h2 {
+  text-align: center;
+  font-size: 1.8rem;
+  margin-bottom: 40px;
+}
+
+.testimonials-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 25px;
+}
+
+.testimonial-card {
+  background-color: white;
+  border-radius: 12px;
+  padding: 25px 20px;
+  max-width: 300px;
+  min-height: 200px;
+  text-align: center;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease;
+}
+
+.testimonial-card:hover {
+  transform: translateY(-8px);
+}
+
+.quote-icon {
+  font-size: 32px;
+  color: #fe6ae3;
+  margin-bottom: 12px;
+}
+
+.testimonial-card p {
+  font-size: 15px;
+  color: #444;
+  margin-bottom: 15px;
+}
+
+.testimonial-card h5 {
+  color: #333;
+  font-weight: 600;
+}
+
+/* Carrusel */
+.custom-carousel-container {
+  overflow: hidden;
+  width: 100%;
+  margin-top: 40px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.custom-carousel-track {
+  display: flex;
+  animation: scrollCarousel 20s linear infinite;
+  gap: 20px;
+}
+
+.custom-carousel-item {
+  flex: 0 0 auto;
+}
+
+.custom-carousel-item img {
+  width: 300px;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+/* Animación carrusel */
+@keyframes scrollCarousel {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+.custom-carousel-container:hover .custom-carousel-track {
+  animation-play-state: paused;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .about-section {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .testimonials-container {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .custom-carousel-item img {
+    width: 250px;
+    height: 150px;
+  }
+
+  .sidebar {
+    min-width: 180px;
+  }
+
+  .hero-title {
+    font-size: 2rem;
+  }
+}

@@ -1,0 +1,33 @@
+<div class="login-page">
+  <form (ngSubmit)="login()">
+    <div class="container">
+      <label for="uname"><b>Username</b></label>
+      <input type="text"
+             id="uname"
+             name="uname"
+             placeholder="Enter Username"
+             [(ngModel)]="username"
+             required>
+      <p *ngIf="showUsername" style="color:red; font-size:13px;">
+        Username is required
+      </p>
+
+      <label for="psw"><b>Password</b></label>
+      <input type="password"
+             id="psw"
+             name="psw"
+             placeholder="Enter Password"
+             [(ngModel)]="password"
+             required>
+      <p *ngIf="showPassword" style="color:red; font-size:13px;">
+        Password is required
+      </p>
+
+      <button type="submit">Login</button>
+    </div>
+
+    <div class="container cancel-container">
+      <button type="button" class="cancelbtn" (click)="cancel()">Cancel</button>
+    </div>
+  </form>
+</div>

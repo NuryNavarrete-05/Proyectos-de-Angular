@@ -1,0 +1,76 @@
+<div class="container">
+  <h1>Categorías</h1>
+
+  <div class="balance">
+    <h2>Saldo actual</h2>
+
+    <!-- saldo inicial -->
+    <input
+      type="number"
+      [(ngModel)]="saldoInicial"
+      (keyup.enter)="actualizarSaldoInicial()"
+      class="hola"
+      placeholder="$0.00"
+    />
+
+    <!-- saldo calculado -->
+    <p>
+      <strong>
+        {{ saldoRestante | currency:'COP':'symbol':'1.0-0':'es-CO' }}
+      </strong>
+    </p>
+  </div>
+
+  <div class="grid">
+    <div class="imagen-hover">
+      <img src="https://cdn-icons-png.flaticon.com/512/4003/4003791.png" alt="" />
+    </div>
+    <div class="category">
+      <h3>Gasto</h3>
+      <input type="number" (keyup.enter)="restarGasto($event)" placeholder="$0.00" />
+    </div>
+
+    <div class="category">
+      <h3>Gasto</h3>
+      <input type="number" (keyup.enter)="restarGasto($event)" placeholder="$0.00" />
+    </div>
+
+    <div class="imagen-hover">
+      <img src="https://cdn-icons-png.flaticon.com/512/6553/6553607.png" alt="" />
+    </div>
+
+    <div class="imagen-hover">
+      <img src="https://png.pngtree.com/png-vector/20230831/ourmid/pngtree-house-with-no-background-png-image_9197435.png" alt="" />
+    </div>
+    <div class="category">
+      <h3>Gasto</h3>
+      <input type="number" (keyup.enter)="restarGasto($event)" placeholder="$0.00" />
+    </div>
+
+    <div class="category">
+      <h3>Gasto</h3>
+      <input type="number" (keyup.enter)="restarGasto($event)" placeholder="$0.00" />
+    </div>
+
+    <div class="imagen-hover">
+      <img src="https://cdn-icons-png.flaticon.com/512/1962/1962494.png" alt="" />
+    </div>
+
+    <div class="imagen-hover">
+      <img src="https://w7.pngwing.com/pngs/380/715/png-transparent-vector-gift-box-surprise-icon-bow-color-packaging-isometry.png" alt="" />
+    </div>
+    <div class="category">
+      <h3>Gasto</h3>
+      <input type="number" (keyup.enter)="restarGasto($event)" placeholder="$0.00" />
+    </div>
+
+    <div class="category">
+      <h3>Gasto</h3>
+      <input type="number" (keyup.enter)="restarGasto($event)" placeholder="$0.00" />
+    </div>
+
+    <div class="imagen-hover">
+      <img src="https://cdn-icons-png.flaticon.com/512/2934/2934108.png" alt="" />
+    </div>
+  </div>
+</div>

@@ -1,0 +1,84 @@
+<body>
+  <main class="container">
+    <aside class="sidebar">
+      <input type="text" placeholder="Buscar en Marketplace" class="search">
+      <ul>
+        <li>Explorar todo</li>
+        <li>Compras en vivo</li>
+        <li>Notificaciones</li>
+        <li>Bandeja de entrada</li>
+        <li>Compra</li>
+        <li>Venta</li>
+      </ul>
+      <button class="btn-pub" (click)="irPerfil()">Perfil</button>
+    </aside>
+
+    <section class="content">
+      <div class="alert">
+        <strong>COVID-19: Compradores y vendedores</strong>
+        <p>Sigue las recomendaciones locales sobre distanciamiento físico y quedarse en casa.</p>
+        <button>Más información</button>
+      </div>
+
+      <h2>Sugerencias de hoy</h2>
+
+      <div class="cards">
+        <div class="card" *ngFor="let item of items">
+          <img [src]="item.img" alt="">
+          <h3>{{ item.price }}</h3>
+          <p>{{ item.desc }}<br><span>{{ item.location }}</span></p>
+          
+          <div class="like-container">
+            <span class="like-count">{{ item.likes }}</span>
+            <button (click)="incrementItemLikes(item.id)" class="like-btn">
+              <img class="like" src="https://w7.pngwing.com/pngs/437/274/png-transparent-heart-red-heart.png" alt="like">
+            </button><br><br>
+            <button (click)="irDetalle()" class="detalle">Más detalles</button>
+          </div>
+
+        
+          <div class="comments-section">
+            
+            <div class="add-comment">
+              <input 
+                type="text" 
+                [(ngModel)]="newComments[item.id]" 
+                placeholder="Escribe un comentario..."
+                class="comment-input"
+                (keyup.enter)="addComment(item.id)">
+              <button 
+                (click)="addComment(item.id)" 
+                class="comment-btn"
+                [disabled]="!newComments[item.id]?.trim()">
+                Comentar
+              </button>
+            </div>
+
+           
+            <div class="comments-list" *ngIf="item.comments.length > 0">
+              <div class="comment" *ngFor="let comment of item.comments">
+                <div class="comment-content">
+                  <p class="comment-text">{{ comment.text }}</p>
+                  <small class="comment-date">{{ formatDate(comment.timestamp) }}</small>
+                </div>
+                <div class="comment-actions">
+                  <button 
+                    (click)="incrementCommentLikes(item.id, comment.id)" 
+                    class="comment-like-btn">
+                    <img src="https://w7.pngwing.com/pngs/437/274/png-transparent-heart-red-heart.png" 
+                         alt="like" class="comment-like-icon">
+                    <span>{{ comment.likes }}</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="no-comments" *ngIf="item.comments.length === 0">
+              <p>Sé el primero en comentar</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
